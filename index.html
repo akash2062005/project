@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101322" />
+  <title>NOVA — Personal AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>NOVA</b><small>PERSONAL ASSISTANT</small></div></div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-section="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-section="assistant"><span>◉</span> Assistant</button>
+        <button class="nav-item" data-section="tasks"><span>✓</span> My Tasks</button>
+        <button class="nav-item" data-section="notes"><span>▤</span> Notes</button>
+        <button class="nav-item" data-section="focus"><span>◷</span> Focus Timer</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Ready to assist</span><div class="avatar">S</div></div>
+    </aside>
+
+
+    <main class="main-content">
+      <header class="topbar"><button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button><div class="topbar-label">Your workspace</div><button id="themeBtn" class="icon-btn" title="Toggle theme">☼</button></header>
+      <section class="page-section active" id="dashboardSection">
+        <div class="welcome-row"><div><p class="eyebrow">YOUR PERSONAL SPACE</p><h1>Good evening, <span>there.</span> ✨</h1><p class="subtext">What would you like to get done today?</p></div><div class="date-chip" id="dateChip">--</div></div>
+        <div class="hero-card"><div class="hero-copy"><div class="pill"><span class="status-dot"></span> NOVA IS ONLINE</div><h2>Your day.<br><span>Your pace.</span></h2><p>Talk, plan, calculate, or focus. Your assistant is ready when you are.</p><button class="primary-btn" id="heroTalkBtn">Start talking <span>↗</span></button></div><div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div><div class="orb-ring ring1"></div><div class="orb-ring ring2"></div><span class="orb-spark spark1">✦</span><span class="orb-spark spark2">✧</span></div></div></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-icon purple">◷</div><div class="stat-label">LOCAL TIME</div><div class="stat-value" id="clock">--:--</div><div class="stat-foot">Your current time</div></article><article class="stat-card"><div class="stat-icon blue">✓</div><div class="stat-label">TASKS COMPLETED</div><div class="stat-value"><span id="completedCount">0</span><small> / <span id="totalCount">0</span></small></div><div class="progress-track"><div id="taskProgress" class="progress-fill"></div></div></article><article class="stat-card"><div class="stat-icon pink">▤</div><div class="stat-label">SAVED NOTES</div><div class="stat-value" id="noteCount">0</div><div class="stat-foot">Ideas kept safe in this browser</div></article></div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Jump into something useful</p></div></div><div class="quick-grid"><button class="quick-action" data-action="search"><span>⌕</span><b>Search web</b></button><button class="quick-action" data-action="calculator"><span>＋</span><b>Calculator</b></button><button class="quick-action" data-action="newtask"><span>✓</span><b>Add a task</b></button><button class="quick-action" data-action="newnote"><span>▤</span><b>Write a note</b></button></div></article><article class="panel today-panel"><div class="panel-head"><div><h3>Today's focus</h3><p>Your task snapshot</p></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="todayTasks" class="today-list"><div class="empty-state">No tasks yet. Add one to get started.</div></div></article></div>
+      </section>
+      <section class="page-section" id="assistantSection"><div class="section-heading"><p class="eyebrow">CONVERSATION</p><h1>AI Assistant</h1><p class="subtext">Type a message or use voice input to try NOVA's built-in commands.</p></div><div class="chat-panel"><div class="chat-top"><div class="mini-orb"></div><div><b>NOVA</b><small><span class="status-dot"></span> Online · Voice enabled where supported</small></div><button class="text-btn" id="clearChat">Clear chat</button></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="message assistant-message"><div class="message-avatar">✦</div><div class="bubble"><p>Hi! I'm NOVA. I can tell you the time, open websites, search Google, calculate simple sums, and help you manage tasks and notes.</p><small>Try: “What time is it?” or “Search Java tutorials.”</small></div></div></div><div class="chat-controls"><button class="mic-btn" id="micBtn" title="Voice input">🎙</button><input id="chatInput" type="text" placeholder="Ask NOVA or type a command…" autocomplete="off"/><button class="send-btn" id="sendBtn" aria-label="Send">➤</button></div><div class="voice-status" id="voiceStatus">Voice recognition works in supported browsers (try Chrome).</div></div></section>
+      <section class="page-section" id="tasksSection"><div class="section-heading"><p class="eyebrow">STAY ORGANIZED</p><h1>My Tasks</h1><p class="subtext">Small steps make big progress.</p></div><div class="panel task-panel"><form id="taskForm" class="add-form"><input id="taskInput" maxlength="120" placeholder="What do you need to do?"/><button class="primary-btn" type="submit">Add task +</button></form><div class="task-toolbar"><span id="taskSummary">0 tasks</span><button class="text-btn" id="clearCompleted">Clear completed</button></div><div id="taskList" class="task-list"></div></div></section>
+      <section class="page-section" id="notesSection"><div class="section-heading"><p class="eyebrow">CAPTURE YOUR IDEAS</p><h1>My Notes</h1><p class="subtext">Notes are saved automatically in this browser.</p></div><div class="panel notes-panel"><form id="noteForm" class="note-form"><input id="noteTitle" maxlength="80" placeholder="Note title (optional)"/><textarea id="noteBody" maxlength="2000" placeholder="Write your thoughts here…"></textarea><button class="primary-btn" type="submit">Save note +</button></form><div id="notesList" class="notes-grid"></div></div></section>
+      <section class="page-section" id="focusSection"><div class="section-heading"><p class="eyebrow">MAKE SPACE TO FOCUS</p><h1>Focus Timer</h1><p class="subtext">Work in a focused block, then take a short break.</p></div><div class="panel focus-panel"><div class="timer-mode"><button class="mode-btn active" data-minutes="25">Focus · 25 min</button><button class="mode-btn" data-minutes="5">Short break · 5 min</button><button class="mode-btn" data-minutes="15">Long break · 15 min</button></div><div class="timer-ring"><div class="timer-inner"><div id="timerDisplay">25:00</div><small id="timerLabel">FOCUS SESSION</small></div></div><div class="timer-actions"><button class="primary-btn" id="timerStart">Start</button><button class="secondary-btn" id="timerReset">Reset</button></div><p class="timer-tip">Tip: Put your phone aside and focus on one task at a time.</p></div></section>
+      <footer>Made with <span>✦</span> NOVA · Your personal workspace</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
