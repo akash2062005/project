@@ -1,0 +1,8 @@
+faster-whisper==1.1.1
+sounddevice==0.5.1
+numpy==2.2.2
+scikit-learn==1.6.1
+pandas==2.2.3
+edge-tts==7.0.2
+pygame==2.6.1
+joblib==1.4.2
